@@ -27,7 +27,7 @@ const platform = {
   SignalListener: RNSignalListener,
 };
 
-const syncManagerOnlineCSFactory = syncManagerOnlineFactory(pollingManagerCSFactory, pushManagerFactory);
+const syncManagerOnlineCSFactory = syncManagerOnlineFactory(pollingManagerCSFactory(), pushManagerFactory);
 
 export function getModules(settings: ISettings): ISdkFactoryParams {
   const modules: ISdkFactoryParams = {
