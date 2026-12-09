@@ -1,7 +1,7 @@
 // @ts-nocheck
 'use strict';
 
-// Package included by react-native
+// Declared as a direct dependency: react-native stopped depending on it in 0.80
 var EventTarget = require('event-target-shim');
 
 /**
