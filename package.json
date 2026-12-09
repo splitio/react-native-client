@@ -38,7 +38,8 @@
     "build": "bob build && ./scripts/build_replace_imports.sh",
     "test": "jest",
     "test-ts-decls": "tsc --build ts-tests",
-    "all": "npm run check && npm run build && npm run test-ts-decls && npm run test",
+    "test:react-native": "./scripts/test_react_native_compatibility.sh",
+    "all": "npm run check && npm run build && npm run test-ts-decls && npm run test && npm run test:react-native",
     "publish:rc": "npm run check && npm run build && npm publish --tag rc",
     "publish:stable": "npm run check && npm run build && npm publish"
   },
@@ -61,7 +62,8 @@
   },
   "homepage": "https://github.com/splitio/react-native-client#readme",
   "dependencies": {
-    "@splitsoftware/splitio-commons": "2.8.0"
+    "@splitsoftware/splitio-commons": "2.8.0",
+    "event-target-shim": "^5.0.1"
   },
   "devDependencies": {
     "@react-native-community/eslint-config": "^3.2.0",

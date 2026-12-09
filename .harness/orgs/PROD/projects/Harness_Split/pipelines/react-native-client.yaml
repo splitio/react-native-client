@@ -78,6 +78,16 @@ pipeline:
                       eval "$(mise activate bash)"
                       npm run test -- --coverage --coverageReporters=lcov
               - step:
+                  type: Run
+                  name: Test React Native 0.88 Compatibility
+                  identifier: Test_React_Native_088_Compatibility
+                  spec:
+                    shell: Bash
+                    command: |-
+                      export PATH="$HOME/.local/bin:$PATH"
+                      eval "$(mise activate bash)"
+                      npm run test:react-native
+              - step:
                   name: harnessCoverage
                   identifier: harnessCoverage
                   template:
