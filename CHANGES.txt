@@ -1,5 +1,17 @@
-1.5.1 (XXX XX, 2026)
+1.6.0 (December 10, 2026)
+ - Added functionality to provide metadata alongside SDK_UPDATE and SDK_READY events. Read more in our docs.
+ - Updated TypeScript declaration to use `namespace` instead of `module` for compatibility with TypeScript 7 (Related to issue https://github.com/splitio/javascript-client/issues/920).
+ - Updated the `InLocalStorage` module to:
+    - batch the writes of flag sets and traffic type/segment counters when storing feature flags, reducing the time of cold initializations.
+    - update the order of storage operations to prevent inconsistent states when the storage fails due to quota limits.
+    - skip persisting the cache when there are no changes when using the `wrapper` option (e.g., AsyncStorage), reducing work on app startup for large caches.
+ - Updated the polling and streaming synchronization to retry failed fetches with backoff, so that the SDK recovers without waiting for a push notification or a reconnection, and to fetch new referenced segments immediately.
+ - Removed the misleading warning log 'No listeners for SDK_READY event detected', since users can use the `whenReady` method to wait for the SDK to be ready.
+ - Updated @splitsoftware/splitio-commons package to version 3.3.2 and other transitive dependencies for vulnerability fixes.
  - Bugfix - Declared event-target-shim as a dependency, required by the EventSource polyfill, since React Native 0.80+ no longer provides it.
+ - Bugfix - Handle `null` values from `/splitChanges` response and `null` prerequisites properly.
+ - Bugfix - Fixed SPLIT_KILL notifications triggering a second SDK_UPDATE event when the subsequent fetch returns the already killed feature flag with the same change number.
+ - Bugfix - Fixed a race condition where the SDK connected to streaming when instantiated while the app was in background, keeping the connection open until the app transitioned to foreground and back to background.
 
 1.5.0 (October 31, 2025)
  - Added new configuration for Fallback Treatments, which allows setting a treatment value and optional config to be returned in place of "control", either globally or by flag. Read more in our docs.
