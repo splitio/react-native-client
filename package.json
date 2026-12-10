@@ -61,7 +61,7 @@
   },
   "homepage": "https://github.com/splitio/react-native-client#readme",
   "dependencies": {
-    "@splitsoftware/splitio-commons": "3.3.2",
+    "@splitsoftware/splitio-commons": "3.4.0",
     "event-target-shim": "^5.0.1"
   },
   "devDependencies": {

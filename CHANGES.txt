@@ -11,6 +11,7 @@
  - Bugfix - Declared event-target-shim as a dependency, required by the EventSource polyfill, since React Native 0.80+ no longer provides it.
  - Bugfix - Handle `null` values from `/splitChanges` response and `null` prerequisites properly.
  - Bugfix - Fixed SPLIT_KILL notifications triggering a second SDK_UPDATE event when the subsequent fetch returns the already killed feature flag with the same change number.
+ - Bugfix - Fixed a race condition where the SDK connected to streaming when instantiated while the app was in background, keeping the connection open until the app transitioned to foreground and back to background.
 
 1.5.0 (October 31, 2025)
  - Added new configuration for Fallback Treatments, which allows setting a treatment value and optional config to be returned in place of "control", either globally or by flag. Read more in our docs.
